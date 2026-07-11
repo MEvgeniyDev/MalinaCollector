@@ -1,0 +1,163 @@
+# ===========================================================
+# MalinaCollector - дефолты для новых зон (/mc create)
+# ===========================================================
+# Здесь задаются шаблоны для новых зон по режимам GLOBAL и PERSONAL.
+# Эти значения применяются только в момент создания зоны.
+# У каждой зоны потом свой отдельный файл в plugins/MalinaCollector/zones/<zoneId>.yml
+#
+# Основные placeholders:
+# %collector_stage%      - текущий этап/цикл (для режима без этапов всегда 1)
+# %collector_progress%   - собранный прогресс
+# %collector_goal%       - цель этапа/цикла
+# %collector_percent%    - прогресс в процентах
+# %collector_remaining%  - сколько осталось до цели
+# %collector_expansion%  - шаг расширения (актуально для worldborder-сценария)
+# %worldborder_size%     - размер границы мира зоны
+# %player_name%          - имя игрока (для PERSONAL событий)
+
+global:
+  # Включать ли новые GLOBAL зоны по умолчанию.
+  zone-enabled: true
+
+  filter:
+    # ANY | WHITELIST | BLACKLIST
+    mode: ANY
+    materials: []
+
+  progress:
+    # true  - классическая этапная система.
+    # false - циклический сбор без этапов (сброс в 0 после достижения цели).
+    use-stages: true
+    initial-goal: 256
+    goal-increment: 128
+    milestone-interval: 256
+    expansion: 16
+
+  events:
+    collect:
+      enabled: false
+      broadcast:
+        enabled: false
+        message: ''
+      console-commands: []
+      player-commands: []
+      player-message: ''
+
+    milestone:
+      enabled: false
+      broadcast:
+        enabled: false
+        message: ''
+      console-commands: []
+      player-commands: []
+      player-message: ''
+
+    stage-complete:
+      enabled: true
+      broadcast:
+        enabled: true
+        message: '{#98FB98}Зона {#FFFFFF}%zone_name% {#98FB98}завершила этап {#FFFFFF}%collector_completed_stage%{#98FB98}. Текущий этап: {#FFFFFF}%collector_stage%'
+      console-commands:
+        - 'execute in minecraft:overworld run worldborder add %collector_expansion% 0'
+      player-commands: []
+      player-message: ''
+
+    player-stage-complete:
+      enabled: true
+      broadcast:
+        enabled: false
+        message: ''
+      console-commands: []
+      player-commands: []
+      player-message: '{#98FB98}Вы завершили персональный этап в зоне {#FFFFFF}%zone_name%{#98FB98}. Новый этап: {#FFFFFF}%collector_stage%'
+
+  hologram:
+    enabled: true
+    update-ticks: 20
+    line-width: 2200
+    line-spacing: 0.28
+    y-offset: 5.0
+    lines:
+      - '{#00BFFF}&lСбор для увеличения мира'
+      - ''
+      - '{#B0E0E6}&lЭтап {#DDA0DD}&l%collector_stage%'
+      - '{#B0C4DE}&lСобрано {#FFFFFF}&l%collector_progress%{#6699CC}&l/{#FFFFFF}&l%collector_goal%'
+      - '{#87CEEB}&lПрогресс {#FFFACD}&l%collector_percent%%'
+      - ''
+      - '{#B0C4DE}&lТекущий размер мира {#FFFFFF}&l%worldborder_size% {#B0C4DE}&lблоков'
+      - ''
+      - '{#98FB98}&l+%collector_expansion% {#B0C4DE}&lблоков границы обычного мира'
+      - '{#B0C4DE}&lза каждый этап'
+
+personal:
+  # Включать ли новые PERSONAL зоны по умолчанию.
+  zone-enabled: true
+
+  filter:
+    # ANY | WHITELIST | BLACKLIST
+    mode: ANY
+    materials: []
+
+  progress:
+    # PERSONAL по умолчанию работает без этапов:
+    # прогресс идет циклами 0/100 -> награда -> 0/100.
+    use-stages: false
+    initial-goal: 100
+    goal-increment: 100
+    milestone-interval: 100
+    expansion: 0
+
+  events:
+    collect:
+      enabled: false
+      broadcast:
+        enabled: false
+        message: ''
+      console-commands: []
+      player-commands: []
+      player-message: ''
+
+    milestone:
+      enabled: true
+      broadcast:
+        enabled: false
+        message: ''
+      # 1 алмаз за каждый закрытый цикл 100 предметов.
+      console-commands:
+        - 'minecraft:give %player_name% minecraft:diamond 1'
+      player-commands: []
+      player-message: '{#98FB98}Награда: {#FFFFFF}+1 алмаз {#98FB98}за каждые 100 предметов.'
+
+    stage-complete:
+      enabled: false
+      broadcast:
+        enabled: false
+        message: ''
+      console-commands: []
+      player-commands: []
+      player-message: ''
+
+    player-stage-complete:
+      enabled: false
+      broadcast:
+        enabled: false
+        message: ''
+      console-commands: []
+      player-commands: []
+      player-message: ''
+
+  hologram:
+    enabled: true
+    update-ticks: 20
+    line-width: 2200
+    line-spacing: 0.28
+    y-offset: 5.0
+    lines:
+      - '{#00BFFF}&lПерсональный сбор'
+      - ''
+      - '{#B0E0E6}&lЦикл {#DDA0DD}&l%collector_stage%'
+      - '{#B0C4DE}&lСобрано {#FFFFFF}&l%collector_progress%{#6699CC}&l/{#FFFFFF}&l%collector_goal%'
+      - '{#87CEEB}&lПрогресс {#FFFACD}&l%collector_percent%%'
+      - ''
+      - '{#98FB98}&lНаграда: {#FFFFFF}&l1 алмаз'
+      - '{#B0C4DE}&lза каждые {#FFFFFF}&l100 {#B0C4DE}&lпредметов'

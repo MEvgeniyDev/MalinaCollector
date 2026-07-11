@@ -1,0 +1,47 @@
+name: MalinaCollector
+version: 26.4.11
+main: me.giopi.malinacollector.MalinaCollectorPlugin
+api-version: '1.16'
+folia-supported: false
+author: MEvgeniy
+prefix: MC
+description: Collector zones with GLOBAL/PERSONAL modes, stages and 1.16.5-compatible holograms.
+softdepend: [PlaceholderAPI, ProtocolLib]
+
+commands:
+  malinacollector:
+    description: Manage MalinaCollector
+    usage: /mc <subcommand>
+    aliases: [mc, mcollector]
+
+permissions:
+  malinacollector.command.use:
+    description: Base access to /mc
+    default: op
+  malinacollector.command.create:
+    description: Create new collector zones
+    default: op
+  malinacollector.command.edit:
+    description: Edit existing zones
+    default: op
+  malinacollector.command.save:
+    description: Save active edit session
+    default: op
+  malinacollector.command.cancel:
+    description: Cancel active edit session
+    default: op
+  malinacollector.command.remove:
+    description: Remove zones
+    default: op
+  malinacollector.command.list:
+    description: Show zone list
+    default: op
+  malinacollector.command.info:
+    description: Show zone details
+    default: op
+  malinacollector.command.hologram:
+    description: Toggle or update built-in zone hologram
+    default: op
+  malinacollector.command.reload:
+    description: Reload MalinaCollector config
+    default: op

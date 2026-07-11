@@ -1,0 +1,50 @@
+# ===========================================================
+# MalinaCollector - сообщения плагина
+# ===========================================================
+# Теги mini-message поддерживаются (например <red>...</red>).
+# Токены в фигурных скобках заменяются плагином:
+# {name}, {id}, {x}, {y}, {z}, {world}, {count}, {state}, {stage}, {progress}, {goal}, {remaining}, {mode}, {materials}, {ticks}
+
+messages:
+  prefix: '<gray>[<gold>MC</gold>]</gray> '
+
+  no-permission: '<red>У вас нет прав на эту команду.</red>'
+  player-only: '<red>Эта команда доступна только игроку.</red>'
+
+  usage:
+    - '<aqua>Команды MalinaCollector:</aqua>'
+    - '<white>/mc create <global|personal> <name></white> <gray>- создать зону нужного режима и войти в edit-mode</gray>'
+    - '<white>/mc edit <zoneId|name></white> <gray>- редактировать существующую зону</gray>'
+    - '<white>/mc save</white> <gray>- сохранить pos1/pos2 в активную зону</gray>'
+    - '<white>/mc cancel</white> <gray>- отменить edit-mode</gray>'
+    - '<white>/mc remove <zoneId|name></white> <gray>- удалить зону</gray>'
+    - '<white>/mc list</white> <gray>- список зон</gray>'
+    - '<white>/mc info <zoneId|name></white> <gray>- подробности по зоне</gray>'
+    - '<white>/mc hologram <zoneId|name> <on|off></white> <gray>- включить/выключить встроенную голограмму</gray>'
+    - '<white>/mc reload</white> <gray>- перезагрузить конфиги, зоны и runtime</gray>'
+
+  zone-exists: '<red>Зона <white>{name}</white> уже существует. Используйте /mc edit {id}</red>'
+  zone-not-found: '<red>Зона <white>{name}</white> не найдена.</red>'
+  create-started: '<green>Создана новая зона <white>{name}</white> <gray>(id: {id})</gray>. Вы в режиме редактирования.</green>'
+  edit-started: '<green>Режим редактирования зоны <white>{name}</white> <gray>(id: {id})</gray> включен.</green>'
+  pos1-set: '<green>Точка pos1: <white>{x} {y} {z}</white> <gray>({world})</gray></green>'
+  pos2-set: '<green>Точка pos2: <white>{x} {y} {z}</white> <gray>({world})</gray></green>'
+  edit-hint: '<yellow>Выделите регион wand-ом и выполните <white>/mc save</white>.</yellow>'
+  edit-actionbar: '{#66CDAA}MC {#7f8c8d}| {#ffffff}Pos1: {pos1} {#7f8c8d}| {#ffffff}Pos2: {pos2} {#7f8c8d}| {#ffffff}/mc save'
+  edit-saved: '<green>Зона <white>{name}</white> сохранена в <white>zones/{id}.yml</white>.</green>'
+  edit-cancelled: '<yellow>Режим редактирования отменен.</yellow>'
+  no-edit-session: '<red>У вас нет активного режима редактирования.</red>'
+  invalid-region: '<red>Нужно поставить pos1 и pos2 в одном мире.</red>'
+  remove-success: '<green>Зона <white>{name}</white> удалена.</green>'
+  hologram-updated: '<green>Для зоны <white>{name}</white> встроенная голограмма: <white>{state}</white>.</green>'
+  reload-success: '<green>MalinaCollector перезагружен. Зон: <white>{count}</white>.</green>'
+  db-error: '<red>Ошибка сохранения/загрузки прогресса. Подробности в консоли.</red>'
+  unknown-subcommand: '<red>Неизвестная подкоманда. Используйте <white>/mc</white>.</red>'
+  list-empty: '<yellow>Список зон пуст.</yellow>'
+  list-header: '<aqua>Список зон (<white>{count}</white>):</aqua>'
+  list-entry: '<white>- {id}</white> <gray>({name}) | mode: <white>{mode}</white> | stage: <white>{stage}</white> | progress: <white>{progress}/{goal}</white> | holo: <white>{hologram}</white></gray>'
+  info-header: '<aqua>Информация по зоне <white>{name}</white> <gray>(id: {id})</gray></aqua>'
+  info-region: '<gray>Регион: <white>{world}</white> | pos1=<white>{x1} {y1} {z1}</white> | pos2=<white>{x2} {y2} {z2}</white></gray>'
+  info-progress: '<gray>Этап: <white>{stage}</white> | Прогресс: <white>{progress}/{goal}</white> | Осталось: <white>{remaining}</white></gray>'
+  info-filter: '<gray>Фильтр: <white>{mode}</white> | Материалов: <white>{materials}</white></gray>'
+  info-hologram: '<gray>Голограмма: <white>{hologram}</white> | Обновление: <white>{ticks}t</white></gray>'

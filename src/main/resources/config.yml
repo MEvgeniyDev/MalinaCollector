@@ -1,0 +1,54 @@
+# ===========================================================
+# MalinaCollector 26.4.11 - основной конфиг
+# ===========================================================
+# Важно:
+# 1) 20 тиков = 1 секунда.
+# 2) Зоны лежат в plugins/MalinaCollector/zones
+# 3) Прогресс зон хранится в plugins/MalinaCollector/progress/*.progress.yml
+# 4) Дефолты для новых зон лежат в config_default_zones.yml
+# 5) Сообщения плагина лежат в messages.yml
+
+database:
+  # Имя legacy SQLite файла только для одноразовой миграции старых данных.
+  # После перехода на progress/*.progress.yml база в рантайме не используется.
+  file: collector.db
+
+placeholders:
+  # Порядок рендера строк голограмм и событий:
+  # 1) внутренние токены MalinaCollector (%collector_*, %zone_*)
+  # 2) алиасы worldborder (%worldborder_size%, %worldborder_size_<worldName>%)
+  # 3) внешние PlaceholderAPI placeholders (%server_*, %player_* и т.д.)
+  # false = шаг 3 отключен, шаги 1-2 продолжают работать.
+  parse-external-placeholderapi: true
+
+runtime:
+  # Как часто сканировать чанки зон на выпавшие предметы.
+  scan-interval-ticks: 10
+
+  # Как часто применять накопленные батчи в счетчики зон.
+  zone-update-interval-ticks: 10
+
+  # Минимальная задержка обновления голограммы после нового сбора.
+  hologram-collect-update-ticks: 20
+
+  # Лимит проверок item-entity за один тик сканирования.
+  # Защищает от пиков MSPT при массовом дропе.
+  max-items-per-tick: 600
+
+  # Как часто сохранять измененный progress на диск.
+  progress-save-interval-ticks: 100
+
+  # Сохранять ли весь progress при выключении/перезагрузке сервера.
+  progress-flush-on-disable: true
+
+  # Показывать ли подсказки edit-mode в actionbar.
+  actionbar-hints: true
+
+wand:
+  material: GOLDEN_AXE
+  name: '{#00BFFF}&lCollector Wand'
+  lore:
+    - '{#A0D0F0}ЛКМ по блоку: поставить pos1'
+    - '{#A0D0F0}ПКМ по блоку: поставить pos2'
+    - '{#A0D0F0}/mc save - сохранить зону'
+    - '{#A0D0F0}/mc cancel - выйти из edit-mode'

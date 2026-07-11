@@ -1,0 +1,30 @@
+# Build output
+target/
+build/
+.gradle/
+
+# Local runtime/server tests
+runtime-test/
+server.jar
+world/
+world_nether/
+world_the_end/
+logs/
+
+# IDE files
+.idea/
+*.iml
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+
+# Runtime data
+collector.db
+plugins/MalinaCollector/zones/
+plugins/MalinaCollector/progress/
+plugins/MalinaCollector/*.db
+plugins/MalinaCollector/*.log
